@@ -1,5 +1,9 @@
 const revealElements = document.querySelectorAll('.reveal');
 
+revealElements.forEach((element, index) => {
+  element.style.transitionDelay = `${Math.min(index * 70, 420)}ms`;
+});
+
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -60,3 +64,22 @@ form.addEventListener('submit', async (event) => {
     submitButton.textContent = 'Enviar informações';
   }
 });
+
+
+const offerArt = document.querySelector('.offer-art');
+
+if (offerArt && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  offerArt.addEventListener('pointermove', (event) => {
+    const bounds = offerArt.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    const rotateX = ((y / bounds.height) - 0.5) * -6;
+    const rotateY = ((x / bounds.width) - 0.5) * 7;
+
+    offerArt.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+  });
+
+  offerArt.addEventListener('pointerleave', () => {
+    offerArt.style.transform = '';
+  });
+}
